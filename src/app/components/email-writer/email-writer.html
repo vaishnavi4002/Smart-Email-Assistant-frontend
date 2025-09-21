@@ -1,0 +1,32 @@
+<!-- src/app/email-writer/email-writer.component.html -->
+<div class="email-writer-container">
+  <h2>Smart Email Assistant</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <div>
+      <label>Email Content</label>
+      <textarea [(ngModel)]="content" name="content" rows="5" required></textarea>
+    </div>
+
+    <div>
+      <label>Select Tone</label>
+      <select [(ngModel)]="tone" name="tone">
+        <option value="formal">Formal</option>
+        <option value="casual">Casual</option>
+        <option value="friendly">Friendly</option>
+        <option value="professional">Professional</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="loading">Generate Email</button>
+  </form>
+
+  <div *ngIf="loading">Generating email...</div>
+
+  <div *ngIf="generatedEmail" class="generated-email">
+  <h3>Generated Email:</h3>
+  <pre>{{ generatedEmail() }}</pre>
+</div>
+
+</div>
+
